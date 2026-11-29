@@ -84,3 +84,37 @@ export function goalSteps(roadmap: Roadmap, plan: PlannedStep[]) {
     step: plan.find((step) => step.profit >= goal.profitPerTrade),
   }));
 }
+
+export type ActualTrade = { pnl: number; balanceAfter: number };
+
+// Plan that re-bases on reality: each completed step is planned from the
+// actual balance before that trade, and the steps after the last real trade
+// are recalculated from the current balance. So when a real trade differs
+// from its plan, every following step adjusts instead of staying on the
+// original best-case line.
+export function rebasedPath(
+  roadmap: Roadmap,
+  trades: ActualTrade[]
+): PlannedStep[] {
+  const done = trades.map((trade, index) => {
+    const balance = trade.balanceAfter - trade.pnl;
+    const phase = phaseFor(roadmap, balance);
+    const lot = lotFor(phase, balance);
+    const profit = winProfit(roadmap, phase, lot);
+    return {
+      step: index + 1,
+      phase,
+      lot,
+      orders: ordersFor(phase, lot),
+      profit,
+      balanceBefore: balance,
+      balanceAfter: balance + profit,
+    };
+  });
+  const last = trades[trades.length - 1];
+  const rest = plannedPath(roadmap, last ? last.balanceAfter : roadmap.startBalance);
+  return [
+    ...done,
+    ...rest.map((step, index) => ({ ...step, step: done.length + index + 1 })),
+  ];
+}
