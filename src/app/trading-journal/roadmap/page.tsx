@@ -14,6 +14,7 @@ import {
   ordersFor,
   phaseFor,
   plannedPath,
+  rebasedPath,
   winProfit,
 } from "@/components/trading-journal/roadmap";
 
@@ -29,11 +30,13 @@ export const metadata: Metadata = {
   )} profit per trade.`,
 };
 
-const plan = plannedPath(roadmap);
-const goals = goalSteps(roadmap, plan);
 const actual = trades
   .filter((trade) => trade.no > roadmap.startedAfterTrade)
   .sort((a, b) => a.no - b.no);
+// Re-planned from each real trade's balance, so steps after a trade that
+// missed (or beat) its plan are recalculated from where the account really is
+const plan = rebasedPath(roadmap, actual);
+const goals = goalSteps(roadmap, plan);
 
 // Equity needed for the trade that hits the final goal
 const finalStep = plan[plan.length - 1];
@@ -288,7 +291,8 @@ export default function TradingRoadmapPage() {
                 Plan vs actual
               </p>
               <p className="font-mono text-xs text-muted-foreground">
-                {plan.length} steps · {monthsLabel(plan.length)} best case
+                {plan.length} steps · {monthsLabel(plan.length)} best case ·
+                re-planned from actual balance
               </p>
             </div>
             <div className="mt-6 overflow-x-auto">
@@ -346,7 +350,18 @@ export default function TradingRoadmapPage() {
                         <td
                           className={cn("py-2 pr-4 text-right", trade && pnlColor(trade.pnl))}
                         >
-                          {trade ? signedMoney(trade.pnl) : "—"}
+                          {trade ? (
+                            <>
+                              {trade.lot !== step.lot && (
+                                <span className="text-muted-foreground">
+                                  {trade.lot.toFixed(2)} lot ·{" "}
+                                </span>
+                              )}
+                              {signedMoney(trade.pnl)}
+                            </>
+                          ) : (
+                            "—"
+                          )}
                         </td>
                         <td className="py-2 text-right">
                           {trade ? money.format(trade.balanceAfter) : "—"}
