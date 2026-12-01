@@ -4,13 +4,13 @@
     "startBalance": 100.0
   },
   "summary": {
-    "updated": "2026-11-30",
-    "balance": 154.64,
-    "trades": 11,
-    "wins": 6,
-    "losses": 5,
-    "winRatePct": 54.5,
-    "totalPnl": 54.64,
+    "updated": "2026-12-01",
+    "balance": 153.69,
+    "trades": 13,
+    "wins": 7,
+    "losses": 6,
+    "winRatePct": 53.8,
+    "totalPnl": 53.69,
     "maxDrawdownPct": 11.5
   },
   "roadmap": {
@@ -260,6 +260,40 @@
       "pips": 12.0,
       "pnl": 34.62,
       "balanceAfter": 154.64
+    },
+    {
+      "no": 12,
+      "pair": "USDJPY",
+      "direction": "sell",
+      "lot": 0.1,
+      "entry": 159.94,
+      "sl": "none",
+      "tp": 159.789,
+      "date": "2026-12-01",
+      "newsContext": null,
+      "riskPct": null,
+      "rr": null,
+      "result": "Win",
+      "pips": 15.1,
+      "pnl": 9.45,
+      "balanceAfter": 164.09
+    },
+    {
+      "no": 13,
+      "pair": "EURUSD",
+      "direction": "sell",
+      "lot": 0.1,
+      "entry": 1.09066,
+      "sl": 1.0917,
+      "tp": null,
+      "date": "2026-12-01",
+      "newsContext": "Entry mengikuti paper yang menyebut EURUSD cenderung lemah saat jam buka 15.00 WIB. Bukan setup dari analisa sendiri.",
+      "riskPct": 6.3,
+      "rr": null,
+      "result": "SL",
+      "pips": -10.4,
+      "pnl": -10.4,
+      "balanceAfter": 153.69
     }
   ],
   "nonTriggered": [
