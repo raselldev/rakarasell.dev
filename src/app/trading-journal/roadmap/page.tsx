@@ -36,6 +36,7 @@ const actual = trades
 // Re-planned from each real trade's balance, so steps after a trade that
 // missed (or beat) its plan are recalculated from where the account really is
 const plan = rebasedPath(roadmap, actual);
+const firstTrade = actual[0];
 const goals = goalSteps(roadmap, plan);
 
 // Equity needed for the trade that hits the final goal
@@ -106,6 +107,7 @@ export default function TradingRoadmapPage() {
                 <p className="font-mono text-xs text-muted-foreground">
                   of ~{usd(Math.round(goalEquity / 100) * 100)} ·{" "}
                   {actual.length} roadmap trade{actual.length === 1 ? "" : "s"} done
+                  {firstTrade && ` · started at #${firstTrade.no} on ${firstTrade.date}`}
                 </p>
               </div>
 
@@ -296,10 +298,11 @@ export default function TradingRoadmapPage() {
               </p>
             </div>
             <div className="mt-6 overflow-x-auto">
-              <table className="w-full min-w-[680px] font-mono text-xs">
+              <table className="w-full min-w-[760px] font-mono text-xs">
                 <thead>
                   <tr className="border-b text-left text-[10px] uppercase tracking-widest text-muted-foreground">
                     <th className="py-2 pr-4 font-normal">Step</th>
+                    <th className="py-2 pr-4 font-normal">Date</th>
                     <th className="py-2 pr-4 font-normal">Phase</th>
                     <th className="py-2 pr-4 text-right font-normal">Lot</th>
                     <th className="py-2 pr-4 text-right font-normal">Plan P&amp;L</th>
@@ -330,6 +333,9 @@ export default function TradingRoadmapPage() {
                             <span className="text-muted-foreground"> · #{trade.no}</span>
                           )}
                           {isNext && <span className="text-primary"> · next</span>}
+                        </td>
+                        <td className="py-2 pr-4 text-muted-foreground">
+                          {trade ? trade.date : "—"}
                         </td>
                         <td className="py-2 pr-4 text-muted-foreground">
                           {step.phase.name}
