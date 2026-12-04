@@ -4,14 +4,14 @@
     "startBalance": 100.0
   },
   "summary": {
-    "updated": "2026-12-02",
-    "balance": 147.48,
-    "trades": 14,
+    "updated": "2026-12-04",
+    "balance": 119.86,
+    "trades": 15,
     "wins": 7,
-    "losses": 7,
-    "winRatePct": 50.0,
-    "totalPnl": 47.48,
-    "maxDrawdownPct": 11.5
+    "losses": 8,
+    "winRatePct": 46.7,
+    "totalPnl": 19.86,
+    "maxDrawdownPct": 27.0
   },
   "roadmap": {
     "startedAfterTrade": 8,
@@ -311,6 +311,23 @@
       "pips": -20.0,
       "pnl": -6.21,
       "balanceAfter": 147.48
+    },
+    {
+      "no": 15,
+      "pair": "USDJPY",
+      "direction": "sell",
+      "lot": 0.57,
+      "entry": 160.874,
+      "sl": "none",
+      "tp": "none",
+      "date": "2026-12-04",
+      "newsContext": "Trade fixing dimajukan 1 hari, karena gotobi 5 Des jatuh di hari Sabtu. Pelajaran: fixing harus tetap di tanggal gotobi, tidak bisa dimajukan 1 hari ke hari kerja sebelumnya.",
+      "riskPct": null,
+      "rr": null,
+      "result": "Loss",
+      "pips": -7.8,
+      "pnl": -27.62,
+      "balanceAfter": 119.86
     }
   ],
   "nonTriggered": [
