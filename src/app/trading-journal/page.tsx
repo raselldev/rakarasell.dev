@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import BalanceChart from "@/components/trading-journal/BalanceChart";
 import TradeCalendar from "@/components/trading-journal/TradeCalendar";
 import {
+  drawdown,
   money,
   pnlColor,
   signedMoney,
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
 };
 
 const { account, summary, trades, nonTriggered } = journal;
+const dd = drawdown(trades);
 const deposited = account.deposits.reduce((sum, d) => sum + d.amount, 0);
 
 const stats = [
@@ -41,7 +43,7 @@ const stats = [
     value: `${summary.winRatePct}%`,
     note: `${summary.wins}W · ${summary.losses}L`,
   },
-  { label: "Max drawdown", value: `${summary.maxDrawdownPct}%` },
+  { label: "Drawdown", value: `${dd.current}%`, note: `Max ${dd.max}%` },
 ];
 
 export default function TradingJournalPage() {
