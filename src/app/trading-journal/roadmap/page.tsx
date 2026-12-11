@@ -15,7 +15,9 @@ import {
   phaseFor,
   plannedPath,
   rebasedPath,
+  splitText,
   winProfit,
+  type Phase,
 } from "@/components/trading-journal/roadmap";
 
 const { roadmap, summary, trades } = journal;
@@ -59,8 +61,9 @@ const phaseBounds = roadmap.phases.map((phase, index) => ({
   to: phase.until ?? goalEquity,
 }));
 
-const lotText = (lot: number, orders = 1) =>
-  `${lot.toFixed(2)}${orders > 1 ? ` (${orders} orders)` : ""}`;
+// Total lot, plus the per-order split when it takes more than one order
+const lotText = (step: { phase: Phase; lot: number; orders: number }) =>
+  `${step.lot.toFixed(2)}${step.orders > 1 ? ` (${splitText(step.phase, step.lot)})` : ""}`;
 
 export default function TradingRoadmapPage() {
   const nextWin = winProfit(roadmap, currentPhase, nextLot);
@@ -153,11 +156,15 @@ export default function TradingRoadmapPage() {
                 Next trade
               </p>
               <p className="mt-4 text-4xl font-semibold tracking-tight">
-                {nextLot.toFixed(2)} lot
+                {nextLot.toFixed(2)} lot{nextOrders > 1 && " total"}
               </p>
+              {nextOrders > 1 && (
+                <p className="mt-1 font-mono text-sm">
+                  {nextOrders} orders: {splitText(currentPhase, nextLot)} lot
+                </p>
+              )}
               <p className="mt-1 font-mono text-xs text-muted-foreground">
                 {currentPhase.name} · {currentPhase.account}
-                {nextOrders > 1 && ` · ${nextOrders} orders`}
               </p>
               <dl className="mt-6 grid grid-cols-2 gap-4 font-mono text-xs">
                 <div>
@@ -263,7 +270,7 @@ export default function TradingRoadmapPage() {
                   {step && (
                     <>
                       <p className="mt-3 text-sm leading-relaxed">
-                        Reached on a {lotText(step.lot, step.orders)} lot trade at{" "}
+                        Reached on a {lotText(step)} lot trade at{" "}
                         {roadmap.targetPips} pips, worth about {usd(Math.round(step.profit))}.
                       </p>
                       <p className="mt-auto pt-4 font-mono text-xs text-muted-foreground">
@@ -340,7 +347,7 @@ export default function TradingRoadmapPage() {
                           )}
                         </td>
                         <td className="py-2 pr-4 text-right">
-                          {lotText(step.lot, step.orders)}
+                          {lotText(step)}
                         </td>
                         <td className="py-2 pr-4 text-right text-emerald-600 dark:text-emerald-400">
                           {signedMoney(step.profit)}
