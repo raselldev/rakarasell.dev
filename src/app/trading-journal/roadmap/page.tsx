@@ -35,7 +35,7 @@ const actual = trades
   .sort((a, b) => a.no - b.no);
 // Re-planned from each real trade's balance, so steps after a trade that
 // missed (or beat) its plan are recalculated from where the account really is
-const plan = rebasedPath(roadmap, actual);
+const plan = rebasedPath(roadmap, actual, summary.balance);
 const firstTrade = actual[0];
 const goals = goalSteps(roadmap, plan);
 
