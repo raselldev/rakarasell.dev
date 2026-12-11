@@ -4,13 +4,13 @@
     "startBalance": 100.0
   },
   "summary": {
-    "updated": "2026-12-10",
-    "balance": 155.02,
-    "trades": 16,
-    "wins": 8,
-    "losses": 8,
-    "winRatePct": 50.0,
-    "totalPnl": 55.02,
+    "updated": "2026-12-11",
+    "balance": 165.33,
+    "trades": 19,
+    "wins": 10,
+    "losses": 9,
+    "winRatePct": 52.6,
+    "totalPnl": 65.33,
     "maxDrawdownPct": 27.0
   },
   "roadmap": {
@@ -345,6 +345,57 @@
       "pips": 12.3,
       "pnl": 35.16,
       "balanceAfter": 155.02
+    },
+    {
+      "no": 17,
+      "pair": "XAUUSD",
+      "direction": "buy",
+      "lot": 0.01,
+      "entry": 3650.18,
+      "sl": null,
+      "tp": null,
+      "date": "2026-12-11",
+      "newsContext": null,
+      "riskPct": null,
+      "rr": null,
+      "result": "Win",
+      "pips": 23.6,
+      "pnl": 2.36,
+      "balanceAfter": 157.38
+    },
+    {
+      "no": 18,
+      "pair": "XAUUSD",
+      "direction": "buy",
+      "lot": 0.01,
+      "entry": 3655.05,
+      "sl": null,
+      "tp": null,
+      "date": "2026-12-11",
+      "newsContext": null,
+      "riskPct": null,
+      "rr": null,
+      "result": "Loss",
+      "pips": -52.4,
+      "pnl": -5.24,
+      "balanceAfter": 152.14
+    },
+    {
+      "no": 19,
+      "pair": "XAUUSD",
+      "direction": "buy",
+      "lot": 0.01,
+      "entry": 3651.81,
+      "sl": null,
+      "tp": null,
+      "date": "2026-12-11",
+      "newsContext": null,
+      "riskPct": null,
+      "rr": null,
+      "result": "Win",
+      "pips": 131.9,
+      "pnl": 13.19,
+      "balanceAfter": 165.33
     }
   ],
   "nonTriggered": [

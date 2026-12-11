@@ -18,10 +18,10 @@ export function pnlColor(value: number) {
   return "text-muted-foreground";
 }
 
-// JPY pairs quote to 3 decimals, others to 5
+// Gold quotes to 2 decimals, JPY pairs to 3, others to 5
 // "none" = strategy deliberately trades without this level (e.g. no SL/TP)
 export function formatPrice(pair: string, value: number | string | null) {
   if (value == null) return "—";
   if (typeof value === "string") return value === "none" ? "None" : value;
-  return value.toFixed(pair.endsWith("JPY") ? 3 : 5);
+  return value.toFixed(pair.startsWith("XAU") ? 2 : pair.endsWith("JPY") ? 3 : 5);
 }
