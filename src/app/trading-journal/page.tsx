@@ -22,15 +22,11 @@ export const metadata: Metadata = {
 
 const { account, summary, trades, nonTriggered } = journal;
 const dd = drawdown(trades);
-const deposited = account.deposits.reduce((sum, d) => sum + d.amount, 0);
 
 const stats = [
   {
     label: "Balance",
     value: money.format(summary.balance),
-    note: `Start ${money.format(account.startBalance)}${
-      deposited ? ` + ${money.format(deposited)} deposit` : ""
-    }`,
   },
   {
     label: "Total P&L",
@@ -109,7 +105,6 @@ export default function TradingJournalPage() {
       <section className="mx-auto w-full max-w-6xl px-6 pb-12">
         <Reveal>
           <BalanceChart
-            startBalance={account.startBalance}
             trades={trades}
             currency={account.currency}
           />

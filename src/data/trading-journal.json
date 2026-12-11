@@ -7,12 +7,17 @@
         "date": "2026-12-11",
         "amount": 100.0,
         "afterTrade": 23
+      },
+      {
+        "date": "2026-12-11",
+        "amount": 100.0,
+        "afterTrade": 23
       }
     ]
   },
   "summary": {
     "updated": "2026-12-11",
-    "balance": 196.98,
+    "balance": 296.98,
     "trades": 23,
     "wins": 12,
     "losses": 11,
@@ -28,10 +33,13 @@
     "maxTradesPerMonth": 5,
     "goals": [
       {
-        "profitPerTrade": 500
+        "equity": 1000
       },
       {
-        "profitPerTrade": 1000
+        "equity": 2000
+      },
+      {
+        "equity": 5000
       }
     ],
     "phases": [
@@ -39,43 +47,29 @@
         "key": "compound",
         "name": "Compound",
         "account": "Standard · 1:500",
-        "until": 300,
+        "until": 790,
         "rule": {
           "type": "factor",
           "value": 0.0038
         },
-        "maxLot": 1,
+        "maxLot": 3,
         "maxLotPerOrder": 1,
         "commissionPerLot": 0,
-        "note": "Lot grows with equity (equity × 0.0038, rounded up). Margin level stays around 130%."
+        "note": "Lot grows with equity (equity × 0.0038, rounded up), split into 1-lot orders. Margin level stays around 130%."
       },
       {
         "key": "flat",
-        "name": "Flat 1 lot",
+        "name": "Flat 3 lot",
         "account": "Standard · 1:500",
-        "until": 1000,
-        "rule": {
-          "type": "fixed",
-          "value": 1
-        },
-        "maxLot": 1,
-        "maxLotPerOrder": 1,
-        "commissionPerLot": 0,
-        "note": "The standard account caps orders at 1 lot, so profit stays flat per trade."
-      },
-      {
-        "key": "scale",
-        "name": "Scale up",
-        "account": "Premium · 1:200",
         "until": null,
         "rule": {
-          "type": "divisor",
-          "value": 650
+          "type": "fixed",
+          "value": 3
         },
-        "maxLot": 30,
-        "maxLotPerOrder": 10,
-        "commissionPerLot": 10,
-        "note": "Upgrade to Premium at $1,000. Lot = equity ÷ 650 (rounded down), keeping margin level around 133%. Above 10 lot, split into multiple orders."
+        "maxLot": 3,
+        "maxLotPerOrder": 1,
+        "commissionPerLot": 0,
+        "note": "The standard account allows 3 lot open (max 1 lot per order), so profit stays flat at 3 orders × 1 lot per trade."
       }
     ]
   },
