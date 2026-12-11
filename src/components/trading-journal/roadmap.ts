@@ -36,6 +36,23 @@ export function ordersFor(phase: Phase, lot: number) {
   return Math.max(1, Math.ceil(lot / phase.maxLotPerOrder - 1e-9));
 }
 
+// How a lot is split across orders: full orders at the per-order cap, then
+// the remainder, e.g. 1.13 lot with a 1-lot cap → [1, 0.13]
+export function splitOrders(phase: Phase, lot: number) {
+  const orders = ordersFor(phase, lot);
+  const sizes = Array<number>(orders - 1).fill(phase.maxLotPerOrder);
+  sizes.push(Math.round((lot - phase.maxLotPerOrder * (orders - 1)) * 100) / 100);
+  return sizes;
+}
+
+// "1.00 + 0.13", or "3 × 1.00" when every order is the same size
+export function splitText(phase: Phase, lot: number) {
+  const sizes = splitOrders(phase, lot);
+  return sizes.every((size) => size === sizes[0])
+    ? `${sizes.length} × ${sizes[0].toFixed(2)}`
+    : sizes.map((size) => size.toFixed(2)).join(" + ");
+}
+
 // Net profit of one winning trade at the target, after commission
 export function winProfit(roadmap: Roadmap, phase: Phase, lot: number) {
   return lot * (roadmap.pipValuePerLot * roadmap.targetPips - phase.commissionPerLot);
