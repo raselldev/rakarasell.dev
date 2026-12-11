@@ -45,12 +45,13 @@ export function lossAmount(roadmap: Roadmap, phase: Phase, lot: number) {
   return lot * (roadmap.pipValuePerLot * roadmap.slPips + phase.commissionPerLot);
 }
 
+// Goals are balance targets; the last one ends the plan
 export function finalGoal(roadmap: Roadmap) {
-  return roadmap.goals[roadmap.goals.length - 1].profitPerTrade;
+  return roadmap.goals[roadmap.goals.length - 1].equity;
 }
 
 // Best-case path: every trade wins at the target pips. Ends with the first
-// trade whose profit reaches the final per-trade goal.
+// trade whose balance reaches the final goal.
 export function plannedPath(
   roadmap: Roadmap,
   startBalance = roadmap.startBalance
@@ -72,16 +73,16 @@ export function plannedPath(
       balanceAfter: balance + profit,
     });
     balance += profit;
-    if (profit >= target) break;
+    if (balance >= target) break;
   }
   return steps;
 }
 
-// First planned step whose win reaches each per-trade goal
+// First planned step whose balance reaches each goal
 export function goalSteps(roadmap: Roadmap, plan: PlannedStep[]) {
   return roadmap.goals.map((goal) => ({
     goal,
-    step: plan.find((step) => step.profit >= goal.profitPerTrade),
+    step: plan.find((step) => step.balanceAfter >= goal.equity),
   }));
 }
 

@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   title: "Trading Roadmap",
   description: `Raka Rasell's plan to grow a small forex account to ${usd(
     finalGoal(roadmap)
-  )} profit per trade.`,
+  )}.`,
 };
 
 const actual = trades
@@ -39,9 +39,7 @@ const plan = rebasedPath(roadmap, actual, summary.balance);
 const firstTrade = actual[0];
 const goals = goalSteps(roadmap, plan);
 
-// Equity needed for the trade that hits the final goal
-const finalStep = plan[plan.length - 1];
-const goalEquity = finalStep.balanceBefore;
+const goalEquity = finalGoal(roadmap);
 
 const equity = summary.balance;
 const currentPhase = phaseFor(roadmap, equity);
@@ -76,7 +74,7 @@ export default function TradingRoadmapPage() {
           <>
             Road to{" "}
             <span className="font-serif font-normal italic text-primary">
-              {usd(finalGoal(roadmap))} a trade.
+              {usd(finalGoal(roadmap))}.
             </span>
           </>
         }
@@ -105,13 +103,13 @@ export default function TradingRoadmapPage() {
                   {money.format(equity)}
                 </p>
                 <p className="font-mono text-xs text-muted-foreground">
-                  of ~{usd(Math.round(goalEquity / 100) * 100)} ·{" "}
+                  of {usd(goalEquity)} ·{" "}
                   {actual.length} roadmap trade{actual.length === 1 ? "" : "s"} done
                   {firstTrade && ` · started at #${firstTrade.no} on ${firstTrade.date}`}
                 </p>
               </div>
 
-              <div className="mt-8 grid grid-cols-3 gap-2">
+              <div className="mt-8 grid grid-cols-2 gap-2">
                 {phaseBounds.map(({ phase, from, to }, index) => {
                   const fill = Math.min(1, Math.max(0, (equity - from) / (to - from)));
                   const isCurrent = phase.key === currentPhase.key && !goalReached;
@@ -132,8 +130,7 @@ export default function TradingRoadmapPage() {
                         {index + 1}. {phase.name}
                       </p>
                       <p className="font-mono text-[10px] text-muted-foreground">
-                        to {phase.until == null ? "~" : ""}
-                        {usd(phase.until ?? Math.round(to / 100) * 100)}
+                        to {usd(phase.until ?? to)}
                       </p>
                     </div>
                   );
@@ -196,7 +193,7 @@ export default function TradingRoadmapPage() {
             Phases
           </p>
         </Reveal>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
           {phaseBounds.map(({ phase, from }, index) => {
             const steps = plan.filter((step) => step.phase.key === phase.key);
             const first = steps[0];
@@ -240,12 +237,11 @@ export default function TradingRoadmapPage() {
           })}
         </div>
 
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
           {goals.map(({ goal, step }, index) => {
-            const reached =
-              step != null && equity >= step.balanceBefore;
+            const reached = equity >= goal.equity;
             return (
-              <Reveal key={goal.profitPerTrade} delay={index * 0.05}>
+              <Reveal key={goal.equity} delay={index * 0.05}>
                 <div
                   className={cn(
                     "flex h-full flex-col rounded-2xl border border-dashed bg-card p-5",
@@ -262,14 +258,13 @@ export default function TradingRoadmapPage() {
                     {reached && " · reached"}
                   </p>
                   <h2 className="mt-2 text-xl font-semibold tracking-tight">
-                    {usd(goal.profitPerTrade)} per trade
+                    {usd(goal.equity)} balance
                   </h2>
                   {step && (
                     <>
                       <p className="mt-3 text-sm leading-relaxed">
-                        Needs about {usd(Math.round(step.balanceBefore / 100) * 100)} in
-                        equity, trading {lotText(step.lot, step.orders)} lot at{" "}
-                        {roadmap.targetPips} pips.
+                        Reached on a {lotText(step.lot, step.orders)} lot trade at{" "}
+                        {roadmap.targetPips} pips, worth about {usd(Math.round(step.profit))}.
                       </p>
                       <p className="mt-auto pt-4 font-mono text-xs text-muted-foreground">
                         Step {step.step} · {monthsLabel(step.step)} from the start, best
@@ -400,8 +395,8 @@ export default function TradingRoadmapPage() {
                 159). It shifts slightly as the price moves.
               </li>
               <li>
-                Premium commission is $10 per lot, taken as round-turn. If it&apos;s
-                charged per side, the plan needs a few more trades.
+                Standard account only: at most 3 lot open, max 1 lot per order, so
+                profit per trade caps at 3 lot.
               </li>
               <li>
                 At most {roadmap.maxTradesPerMonth} trades a month.

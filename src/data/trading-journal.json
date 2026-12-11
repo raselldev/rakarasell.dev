@@ -33,10 +33,13 @@
     "maxTradesPerMonth": 5,
     "goals": [
       {
-        "profitPerTrade": 500
+        "equity": 1000
       },
       {
-        "profitPerTrade": 1000
+        "equity": 2000
+      },
+      {
+        "equity": 5000
       }
     ],
     "phases": [
@@ -58,7 +61,7 @@
         "key": "flat",
         "name": "Flat 3 lot",
         "account": "Standard · 1:500",
-        "until": 2300,
+        "until": null,
         "rule": {
           "type": "fixed",
           "value": 3
@@ -67,20 +70,6 @@
         "maxLotPerOrder": 1,
         "commissionPerLot": 0,
         "note": "The standard account allows 3 lot open (max 1 lot per order), so profit stays flat at 3 orders × 1 lot per trade."
-      },
-      {
-        "key": "scale",
-        "name": "Scale up",
-        "account": "Premium · 1:200",
-        "until": null,
-        "rule": {
-          "type": "divisor",
-          "value": 650
-        },
-        "maxLot": 30,
-        "maxLotPerOrder": 10,
-        "commissionPerLot": 10,
-        "note": "Upgrade to Premium at $2,300, where equity ÷ 650 lot (after $10/lot commission) earns more than 3 lot on the standard account. Lot = equity ÷ 650 (rounded down), keeping margin level around 133%. Above 10 lot, split into multiple orders."
       }
     ]
   },
