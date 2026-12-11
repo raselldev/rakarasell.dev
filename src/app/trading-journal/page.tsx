@@ -20,12 +20,15 @@ export const metadata: Metadata = {
 };
 
 const { account, summary, trades, nonTriggered } = journal;
+const deposited = account.deposits.reduce((sum, d) => sum + d.amount, 0);
 
 const stats = [
   {
     label: "Balance",
     value: money.format(summary.balance),
-    note: `Start ${money.format(account.startBalance)}`,
+    note: `Start ${money.format(account.startBalance)}${
+      deposited ? ` + ${money.format(deposited)} deposit` : ""
+    }`,
   },
   {
     label: "Total P&L",

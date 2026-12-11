@@ -94,7 +94,10 @@ export type ActualTrade = { pnl: number; balanceAfter: number };
 // original best-case line.
 export function rebasedPath(
   roadmap: Roadmap,
-  trades: ActualTrade[]
+  trades: ActualTrade[],
+  // Current balance, when it differs from the last trade's balanceAfter
+  // (e.g. a deposit made after that trade)
+  currentBalance?: number
 ): PlannedStep[] {
   const done = trades.map((trade, index) => {
     const balance = trade.balanceAfter - trade.pnl;
@@ -112,7 +115,10 @@ export function rebasedPath(
     };
   });
   const last = trades[trades.length - 1];
-  const rest = plannedPath(roadmap, last ? last.balanceAfter : roadmap.startBalance);
+  const rest = plannedPath(
+    roadmap,
+    currentBalance ?? (last ? last.balanceAfter : roadmap.startBalance)
+  );
   return [
     ...done,
     ...rest.map((step, index) => ({ ...step, step: done.length + index + 1 })),

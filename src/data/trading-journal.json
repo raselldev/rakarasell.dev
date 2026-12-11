@@ -1,11 +1,18 @@
 {
   "account": {
     "currency": "USD",
-    "startBalance": 100.0
+    "startBalance": 100.0,
+    "deposits": [
+      {
+        "date": "2026-12-11",
+        "amount": 100.0,
+        "afterTrade": 23
+      }
+    ]
   },
   "summary": {
     "updated": "2026-12-11",
-    "balance": 96.98,
+    "balance": 196.98,
     "trades": 23,
     "wins": 12,
     "losses": 11,
