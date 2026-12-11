@@ -8,10 +8,8 @@ type Point = {
 };
 
 type BalanceChartProps = {
-  startBalance: number;
   trades: {
     no: number;
-    balanceAfter: number;
     pnl: number;
     pair: string;
   }[];
@@ -31,8 +29,9 @@ function niceStep(range: number, ticks: number) {
   return step * mag;
 }
 
+// Plots cumulative trading P&L rather than account balance, so deposits and
+// withdrawals don't show up as jumps in the line.
 export default function BalanceChart({
-  startBalance,
   trades,
   currency,
 }: BalanceChartProps) {
@@ -43,19 +42,20 @@ export default function BalanceChart({
     maximumFractionDigits: 0,
   });
 
+  const signed = (v: number) => `${v > 0 ? "+" : ""}${money.format(v)}`;
+
+  let cumulative = 0;
   const points: Point[] = [
-    { no: 0, balance: startBalance, pnl: 0 },
+    { no: 0, balance: 0, pnl: 0 },
     ...[...trades]
       .sort((a, b) => a.no - b.no)
-      .map((t) => ({
-        no: t.no,
-        balance: t.balanceAfter,
-        pnl: t.pnl,
-        pair: t.pair,
-      })),
+      .map((t) => {
+        cumulative = Math.round((cumulative + t.pnl) * 100) / 100;
+        return { no: t.no, balance: cumulative, pnl: t.pnl, pair: t.pair };
+      }),
   ];
 
-  const values = points.map((p) => p.balance);
+  const values = [0, ...points.map((p) => p.balance)];
   const rawMin = Math.min(...values);
   const rawMax = Math.max(...values);
   const step = niceStep(Math.max(rawMax - rawMin, 1), 4);
@@ -72,20 +72,20 @@ export default function BalanceChart({
     .map((p) => `${(xPct(p.no) / 100) * W},${(yPct(p.balance) / 100) * H}`)
     .join(" L ");
   const area = `M 0,${H} L ${line} L ${W},${H} Z`;
-  const startY = yPct(startBalance);
+  const startY = yPct(0);
 
   const last = points[points.length - 1];
-  const up = last.balance >= startBalance;
+  const up = last.balance >= 0;
 
   return (
     <div className="rounded-[2rem] border bg-card p-6 md:p-8">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-          Balance over trades
+          P&amp;L over trades
         </p>
         <p className="font-mono text-xs text-muted-foreground">
           <span className="mr-1.5 inline-block w-4 border-t border-dashed border-muted-foreground align-middle" />
-          Start {money.format(startBalance)}
+          Break-even
         </p>
       </div>
 
@@ -110,9 +110,7 @@ export default function BalanceChart({
               preserveAspectRatio="none"
               className="absolute inset-0 h-full w-full overflow-visible"
               role="img"
-              aria-label={`Account balance from ${money.format(
-                startBalance
-              )} to ${money.format(last.balance)} over ${trades.length} trades`}
+              aria-label={`Cumulative P&L of ${signed(last.balance)} over ${trades.length} trades`}
             >
               <defs>
                 <linearGradient id="balance-fill" x1="0" y1="0" x2="0" y2="1">
@@ -193,7 +191,7 @@ export default function BalanceChart({
                       {p.no === 0 ? "Start" : `#${p.no} · ${p.pair}`}
                     </p>
                     <p className="mt-0.5 text-sm font-semibold">
-                      {money.format(p.balance)}
+                      {signed(p.balance)}
                     </p>
                     {p.no !== 0 && (
                       <p
@@ -235,7 +233,7 @@ export default function BalanceChart({
       </div>
 
       <p className="sr-only">
-        {up ? "Above" : "Below"} starting balance after the latest trade.
+        {up ? "In profit" : "Below break-even"} after the latest trade.
       </p>
     </div>
   );
