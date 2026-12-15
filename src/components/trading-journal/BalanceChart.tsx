@@ -45,15 +45,12 @@ export default function BalanceChart({
   const signed = (v: number) => `${v > 0 ? "+" : ""}${money.format(v)}`;
 
   let cumulative = 0;
-  const points: Point[] = [
-    { no: 0, balance: 0, pnl: 0 },
-    ...[...trades]
-      .sort((a, b) => a.no - b.no)
-      .map((t) => {
-        cumulative = Math.round((cumulative + t.pnl) * 100) / 100;
-        return { no: t.no, balance: cumulative, pnl: t.pnl, pair: t.pair };
-      }),
-  ];
+  const points: Point[] = [...trades]
+    .sort((a, b) => a.no - b.no)
+    .map((t) => {
+      cumulative = Math.round((cumulative + t.pnl) * 100) / 100;
+      return { no: t.no, balance: cumulative, pnl: t.pnl, pair: t.pair };
+    });
 
   const values = [0, ...points.map((p) => p.balance)];
   const rawMin = Math.min(...values);
@@ -64,14 +61,30 @@ export default function BalanceChart({
   const yTicks: number[] = [];
   for (let v = yMin; v <= yMax + step / 2; v += step) yTicks.push(v);
 
-  const lastNo = points[points.length - 1].no || 1;
-  const xPct = (no: number) => (no / lastNo) * 100;
+  const firstNo = points[0].no;
+  // Thin out x labels so they don't collide: ~6 on mobile, ~16 from md up.
+  // First and last always show; a stepped label too close to the last is dropped.
+  const labelStep = (max: number) => Math.max(1, Math.ceil(points.length / max));
+  const labelClass = (i: number) => {
+    const lastIdx = points.length - 1;
+    if (i === 0 || i === lastIdx) return "";
+    const fits = (step: number) => i % step === 0 && lastIdx - i > step / 2;
+    const mobile = fits(labelStep(6));
+    const desktop = fits(labelStep(16));
+    if (mobile && desktop) return "";
+    if (desktop) return "hidden md:inline";
+    if (mobile) return "md:hidden";
+    return "hidden";
+  };
+  const lastNo = points[points.length - 1].no;
+  const xPct = (no: number) =>
+    lastNo === firstNo ? 50 : ((no - firstNo) / (lastNo - firstNo)) * 100;
   const yPct = (v: number) => ((yMax - v) / (yMax - yMin)) * 100;
 
   const line = points
     .map((p) => `${(xPct(p.no) / 100) * W},${(yPct(p.balance) / 100) * H}`)
     .join(" L ");
-  const area = `M 0,${H} L ${line} L ${W},${H} Z`;
+  const area = `M ${(xPct(firstNo) / 100) * W},${H} L ${line} L ${(xPct(lastNo) / 100) * W},${H} Z`;
   const startY = yPct(0);
 
   const last = points[points.length - 1];
@@ -167,9 +180,7 @@ export default function BalanceChart({
                     tabIndex={0}
                     className={cn(
                       "block size-2.5 rounded-full border-2 border-card outline-none ring-primary/40 transition-transform group-hover:scale-150 group-focus-within:scale-150",
-                      p.no === 0
-                        ? "bg-muted-foreground"
-                        : p.pnl > 0
+                      p.pnl > 0
                           ? "bg-emerald-500"
                           : p.pnl < 0
                             ? "bg-red-500"
@@ -188,25 +199,23 @@ export default function BalanceChart({
                     )}
                   >
                     <p className="text-muted-foreground">
-                      {p.no === 0 ? "Start" : `#${p.no} · ${p.pair}`}
+                      #{p.no} · {p.pair}
                     </p>
                     <p className="mt-0.5 text-sm font-semibold">
                       {signed(p.balance)}
                     </p>
-                    {p.no !== 0 && (
-                      <p
-                        className={
-                          p.pnl > 0
-                            ? "text-emerald-600 dark:text-emerald-400"
-                            : p.pnl < 0
-                              ? "text-red-600 dark:text-red-400"
-                              : "text-muted-foreground"
-                        }
-                      >
-                        {p.pnl > 0 ? "+" : ""}
-                        {money.format(p.pnl)}
-                      </p>
-                    )}
+                    <p
+                      className={
+                        p.pnl > 0
+                          ? "text-emerald-600 dark:text-emerald-400"
+                          : p.pnl < 0
+                            ? "text-red-600 dark:text-red-400"
+                            : "text-muted-foreground"
+                      }
+                    >
+                      {p.pnl > 0 ? "+" : ""}
+                      {money.format(p.pnl)}
+                    </p>
                   </div>
                 </div>
               );
@@ -215,17 +224,18 @@ export default function BalanceChart({
 
           {/* X axis labels */}
           <div className="relative mt-3 h-4">
-            {points.map((p) => (
+            {points.map((p, i) => (
               <span
                 key={p.no}
                 className={cn(
                   "absolute -translate-x-1/2 font-mono text-[10px] text-muted-foreground",
-                  p.no === 0 && "translate-x-0",
+                  labelClass(i),
+                  p.no === firstNo && lastNo !== firstNo && "translate-x-0",
                   p.no === lastNo && "-translate-x-full"
                 )}
                 style={{ left: `${xPct(p.no)}%` }}
               >
-                {p.no === 0 ? "Start" : `#${p.no}`}
+                #{p.no}
               </span>
             ))}
           </div>
