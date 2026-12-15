@@ -16,13 +16,13 @@
     ]
   },
   "summary": {
-    "updated": "2026-12-11",
-    "balance": 296.98,
-    "trades": 23,
-    "wins": 12,
+    "updated": "2026-12-15",
+    "balance": 342.91,
+    "trades": 24,
+    "wins": 13,
     "losses": 11,
-    "winRatePct": 52.2,
-    "totalPnl": -3.02
+    "winRatePct": 54.2,
+    "totalPnl": 42.91
   },
   "roadmap": {
     "startedAfterTrade": 8,
@@ -464,6 +464,23 @@
       "pips": -50.5,
       "pnl": -50.5,
       "balanceAfter": 96.98
+    },
+    {
+      "no": 24,
+      "pair": "USDJPY",
+      "direction": "sell",
+      "lot": 1.13,
+      "entry": 161.928,
+      "sl": "none",
+      "tp": "none",
+      "date": "2026-12-15",
+      "newsContext": null,
+      "riskPct": null,
+      "rr": null,
+      "result": "Win",
+      "pips": 6.6,
+      "pnl": 45.93,
+      "balanceAfter": 342.91
     }
   ],
   "nonTriggered": [
