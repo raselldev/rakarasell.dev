@@ -17,12 +17,12 @@
   },
   "summary": {
     "updated": "2026-12-16",
-    "balance": 379.27,
-    "trades": 26,
-    "wins": 15,
+    "balance": 389.27,
+    "trades": 27,
+    "wins": 16,
     "losses": 11,
-    "winRatePct": 57.7,
-    "totalPnl": 79.27
+    "winRatePct": 59.3,
+    "totalPnl": 89.27
   },
   "roadmap": {
     "startedAfterTrade": 8,
@@ -515,6 +515,23 @@
       "pips": 138.6,
       "pnl": 13.86,
       "balanceAfter": 379.27
+    },
+    {
+      "no": 27,
+      "pair": "XAUUSD",
+      "direction": "buy",
+      "lot": 0.01,
+      "entry": 3649.34,
+      "sl": 3659.34,
+      "tp": "none",
+      "date": "2026-12-16",
+      "newsContext": null,
+      "riskPct": null,
+      "rr": null,
+      "result": "Win",
+      "pips": 100.0,
+      "pnl": 10.0,
+      "balanceAfter": 389.27
     }
   ],
   "nonTriggered": [
