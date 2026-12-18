@@ -16,13 +16,13 @@
     ]
   },
   "summary": {
-    "updated": "2026-12-17",
-    "balance": 375.87,
-    "trades": 28,
-    "wins": 16,
+    "updated": "2026-12-18",
+    "balance": 390.94,
+    "trades": 29,
+    "wins": 17,
     "losses": 12,
-    "winRatePct": 57.1,
-    "totalPnl": 75.87
+    "winRatePct": 58.6,
+    "totalPnl": 90.94
   },
   "roadmap": {
     "startedAfterTrade": 8,
@@ -549,6 +549,23 @@
       "pips": -134.0,
       "pnl": -13.4,
       "balanceAfter": 375.87
+    },
+    {
+      "no": 29,
+      "pair": "USDJPY",
+      "direction": "sell",
+      "lot": 0.3,
+      "entry": 161.328,
+      "sl": "none",
+      "tp": "none",
+      "date": "2026-12-18",
+      "newsContext": "Jumat non-gotobi (18 Des), di luar roadmap: sell di Tokyo fix dengan lot dikecilkan ke 0.30 (lot roadmap 1.43).",
+      "riskPct": null,
+      "rr": null,
+      "result": "Win",
+      "pips": 8.1,
+      "pnl": 15.07,
+      "balanceAfter": 390.94
     }
   ],
   "nonTriggered": [
