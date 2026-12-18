@@ -16,13 +16,13 @@
     ]
   },
   "summary": {
-    "updated": "2026-12-16",
-    "balance": 389.27,
-    "trades": 27,
+    "updated": "2026-12-17",
+    "balance": 375.87,
+    "trades": 28,
     "wins": 16,
-    "losses": 11,
-    "winRatePct": 59.3,
-    "totalPnl": 89.27
+    "losses": 12,
+    "winRatePct": 57.1,
+    "totalPnl": 75.87
   },
   "roadmap": {
     "startedAfterTrade": 8,
@@ -532,6 +532,23 @@
       "pips": 100.0,
       "pnl": 10.0,
       "balanceAfter": 389.27
+    },
+    {
+      "no": 28,
+      "pair": "XAUUSD",
+      "direction": "buy",
+      "lot": 0.01,
+      "entry": 3683.05,
+      "sl": 3670.14,
+      "tp": "none",
+      "date": "2026-12-17",
+      "newsContext": "Kena SL karena ada news. Harga gap melewati SL 3670.14, keluar di 3669.65 (slippage 4.9 pips).",
+      "riskPct": null,
+      "rr": null,
+      "result": "Loss",
+      "pips": -134.0,
+      "pnl": -13.4,
+      "balanceAfter": 375.87
     }
   ],
   "nonTriggered": [
