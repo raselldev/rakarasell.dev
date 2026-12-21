@@ -12,12 +12,17 @@
         "date": "2026-12-11",
         "amount": 100.0,
         "afterTrade": 23
+      },
+      {
+        "date": "2026-12-21",
+        "amount": -10.0,
+        "afterTrade": 31
       }
     ]
   },
   "summary": {
     "updated": "2026-12-21",
-    "balance": 447.52,
+    "balance": 437.52,
     "trades": 31,
     "wins": 19,
     "losses": 12,
