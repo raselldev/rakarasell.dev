@@ -22,12 +22,12 @@
   },
   "summary": {
     "updated": "2026-12-21",
-    "balance": 437.52,
-    "trades": 31,
+    "balance": 405.71,
+    "trades": 32,
     "wins": 19,
-    "losses": 12,
-    "winRatePct": 61.3,
-    "totalPnl": 147.52
+    "losses": 13,
+    "winRatePct": 59.4,
+    "totalPnl": 115.71
   },
   "roadmap": {
     "startedAfterTrade": 8,
@@ -605,6 +605,23 @@
       "pips": 440.6,
       "pnl": 43.55,
       "balanceAfter": 447.52
+    },
+    {
+      "no": 32,
+      "pair": "XAUUSD",
+      "direction": "buy",
+      "lot": 0.01,
+      "entry": 3652.07,
+      "sl": 3620.27,
+      "tp": null,
+      "date": "2026-12-21",
+      "newsContext": "SL lebar 318 pips (~7% equity) kena sl/gap di 3620.26. Pelajaran: belum saatnya lebarin SL XAU sebelum equity $790+.",
+      "riskPct": 7.3,
+      "rr": null,
+      "result": "Loss",
+      "pips": -318.1,
+      "pnl": -31.81,
+      "balanceAfter": 405.71
     }
   ],
   "nonTriggered": [
