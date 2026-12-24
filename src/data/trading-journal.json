@@ -21,13 +21,13 @@
     ]
   },
   "summary": {
-    "updated": "2026-12-21",
-    "balance": 405.71,
-    "trades": 32,
+    "updated": "2026-12-23",
+    "balance": 397.16,
+    "trades": 33,
     "wins": 19,
-    "losses": 13,
-    "winRatePct": 59.4,
-    "totalPnl": 115.71
+    "losses": 14,
+    "winRatePct": 57.6,
+    "totalPnl": 107.16
   },
   "roadmap": {
     "startedAfterTrade": 8,
@@ -622,6 +622,23 @@
       "pips": -318.1,
       "pnl": -31.81,
       "balanceAfter": 405.71
+    },
+    {
+      "no": 33,
+      "pair": "XAUUSD",
+      "direction": "sell",
+      "lot": 0.01,
+      "entry": 3602.16,
+      "sl": 3610.71,
+      "tp": null,
+      "date": "2026-12-23",
+      "newsContext": "Sempat floating +$26 (~RR 1:3 dari SL 85.5 pips) tapi tidak diamankan, berbalik kena [started/gap][sl] di 3610.71.",
+      "riskPct": 2.1,
+      "rr": null,
+      "result": "Loss",
+      "pips": -85.5,
+      "pnl": -8.55,
+      "balanceAfter": 397.16
     }
   ],
   "nonTriggered": [
