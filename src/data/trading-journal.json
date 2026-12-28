@@ -27,12 +27,12 @@
   },
   "summary": {
     "updated": "2026-12-28",
-    "balance": 297.16,
-    "trades": 33,
+    "balance": 286.72,
+    "trades": 34,
     "wins": 19,
-    "losses": 14,
-    "winRatePct": 57.6,
-    "totalPnl": 107.16
+    "losses": 15,
+    "winRatePct": 55.9,
+    "totalPnl": 96.72
   },
   "roadmap": {
     "startedAfterTrade": 8,
@@ -644,6 +644,23 @@
       "pips": -85.5,
       "pnl": -8.55,
       "balanceAfter": 397.16
+    },
+    {
+      "no": 34,
+      "pair": "XAUUSD",
+      "direction": "buy",
+      "lot": 0.01,
+      "entry": 3605.7,
+      "sl": 3595.26,
+      "tp": 3637.05,
+      "date": "2026-12-28",
+      "newsContext": "SL 104.4 pips, TP dipasang di RR 1:3 (3637.05). Kena [sl] di 3595.26.",
+      "riskPct": 3.5,
+      "rr": 3.0,
+      "result": "Loss",
+      "pips": -104.4,
+      "pnl": -10.44,
+      "balanceAfter": 286.72
     }
   ],
   "nonTriggered": [
