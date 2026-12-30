@@ -32,12 +32,12 @@
   },
   "summary": {
     "updated": "2026-12-30",
-    "balance": 395.72,
-    "trades": 36,
-    "wins": 20,
-    "losses": 16,
-    "winRatePct": 55.6,
-    "totalPnl": 105.72
+    "balance": 405.69,
+    "trades": 38,
+    "wins": 21,
+    "losses": 17,
+    "winRatePct": 55.3,
+    "totalPnl": 115.69
   },
   "roadmap": {
     "startedAfterTrade": 8,
@@ -700,6 +700,40 @@
       "pips": -1.2,
       "pnl": -11.34,
       "balanceAfter": 395.72
+    },
+    {
+      "no": 37,
+      "pair": "XAUUSD",
+      "direction": "sell",
+      "lot": 0.01,
+      "entry": 3565.47,
+      "sl": 3541.0,
+      "tp": null,
+      "date": "2026-12-30",
+      "newsContext": "Profit terkunci di SL 3541.00 (SL terakhir, SL awal tidak tercatat). Close bareng #38.",
+      "riskPct": null,
+      "rr": null,
+      "result": "Win",
+      "pips": 244.7,
+      "pnl": 24.47,
+      "balanceAfter": 420.19
+    },
+    {
+      "no": 38,
+      "pair": "XAUUSD",
+      "direction": "sell",
+      "lot": 0.01,
+      "entry": 3526.5,
+      "sl": 3541.0,
+      "tp": null,
+      "date": "2026-12-30",
+      "newsContext": "Tambah posisi sell searah saat #37 masih floating profit. Kena SL 3541.00 bareng #37, net keduanya +$9.97.",
+      "riskPct": null,
+      "rr": null,
+      "result": "Loss",
+      "pips": -145.0,
+      "pnl": -14.5,
+      "balanceAfter": 405.69
     }
   ],
   "nonTriggered": [
