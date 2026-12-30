@@ -31,13 +31,13 @@
     ]
   },
   "summary": {
-    "updated": "2026-12-29",
-    "balance": 407.06,
-    "trades": 35,
+    "updated": "2026-12-30",
+    "balance": 395.72,
+    "trades": 36,
     "wins": 20,
-    "losses": 15,
-    "winRatePct": 57.1,
-    "totalPnl": 117.06
+    "losses": 16,
+    "winRatePct": 55.6,
+    "totalPnl": 105.72
   },
   "roadmap": {
     "startedAfterTrade": 8,
@@ -683,6 +683,23 @@
       "pips": 203.4,
       "pnl": 20.34,
       "balanceAfter": 307.06
+    },
+    {
+      "no": 36,
+      "pair": "USDJPY",
+      "direction": "sell",
+      "lot": 1.55,
+      "entry": 162.718,
+      "sl": null,
+      "tp": null,
+      "date": "2026-12-30",
+      "newsContext": "Gotobi sekaligus hari kerja bank Jepang terakhir di 2026. Floating profit maksimal cuma ~$20 (~2 pips), lalu close hampir di harga entry.",
+      "riskPct": null,
+      "rr": null,
+      "result": "Loss",
+      "pips": -1.2,
+      "pnl": -11.34,
+      "balanceAfter": 395.72
     }
   ],
   "nonTriggered": [
