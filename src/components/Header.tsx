@@ -26,8 +26,13 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close the mobile menu after navigating
-  useEffect(() => setOpen(false), [pathname]);
+  // Close the mobile menu after navigating. Adjusted during render rather than
+  // in an effect, so the new page never paints with the menu still open.
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setOpen(false);
+  }
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname?.startsWith(href);

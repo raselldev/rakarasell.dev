@@ -45,12 +45,11 @@ export default function BalanceChart({
   const signed = (v: number) => `${v > 0 ? "+" : ""}${money.format(v)}`;
 
   let cumulative = 0;
-  const points: Point[] = [...trades]
-    .sort((a, b) => a.no - b.no)
-    .map((t) => {
-      cumulative = Math.round((cumulative + t.pnl) * 100) / 100;
-      return { no: t.no, balance: cumulative, pnl: t.pnl, pair: t.pair };
-    });
+  const points: Point[] = [];
+  for (const t of [...trades].sort((a, b) => a.no - b.no)) {
+    cumulative = Math.round((cumulative + t.pnl) * 100) / 100;
+    points.push({ no: t.no, balance: cumulative, pnl: t.pnl, pair: t.pair });
+  }
 
   const values = [0, ...points.map((p) => p.balance)];
   const rawMin = Math.min(...values);
