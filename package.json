@@ -2,6 +2,7 @@
   "name": "rakarasell.dev",
   "version": "1.0.0",
   "private": false,
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "predev": "node scripts/generate-posts.mjs",
     "dev": "next dev",

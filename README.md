@@ -18,20 +18,20 @@ Built with Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, and Framer
 ## Getting started
 
 ```bash
-npm install
-npm run dev      # http://localhost:3000
+bun install
+bun run dev      # http://localhost:3000
 ```
 
 ## Scripts
 
 | Command           | Description                                             |
 | ----------------- | ------------------------------------------------------- |
-| `npm run dev`     | Start the dev server                                    |
-| `npm run build`   | Production Next.js build                                |
-| `npm run start`   | Run the production build                                |
-| `npm run preview` | Build and run the Cloudflare Worker locally (wrangler)  |
-| `npm run deploy`  | Build and deploy the Cloudflare Worker                  |
-| `npm run shadcn`  | Add shadcn/ui components                                |
+| `bun run dev`     | Start the dev server                                    |
+| `bun run build`   | Production Next.js build                                |
+| `bun run start`   | Run the production build                                |
+| `bun run preview` | Build and run the Cloudflare Worker locally (wrangler)  |
+| `bun run deploy`  | Build and deploy the Cloudflare Worker                  |
+| `bun run shadcn`  | Add shadcn/ui components                                |
 
 `dev` and `build` first run `scripts/generate-posts.mjs`, which bakes the markdown posts into `src/lib/posts.generated.ts` (Workers have no filesystem at runtime).
 
@@ -43,11 +43,11 @@ npm run dev      # http://localhost:3000
 
 ## Deployment
 
-Deployed on Cloudflare Workers with `@opennextjs/cloudflare`. Use `npm run deploy` locally.
+Deployed on Cloudflare Workers with `@opennextjs/cloudflare`. Use `bun run deploy` locally.
 
 For Cloudflare's dashboard Git integration (Workers Builds), set:
 
-- **Build command:** `npm run build:worker`
-- **Deploy command:** `npx wrangler deploy`
+- **Build command:** `bun run build:worker`
+- **Deploy command:** `bunx wrangler deploy`
 
 Images are served unoptimized (`images.unoptimized: true`), since Workers can't run the sharp-based `next/image` optimizer.
